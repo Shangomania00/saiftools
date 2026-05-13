@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SaifTools | Prompt Generator for Real Estate & More</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #e6e6e6;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        /* Elegant black & yellow theme */
+        :root {
+            --black-deep: #000000;
+            --black-soft: #111111;
+            --yellow-bright: #F5B700;
+            --yellow-glow: rgba(245, 183, 0, 0.2);
+            --gray-mid: #2a2a2a;
+            --gray-light: #3a3a3a;
+            --text-light: #f0f0f0;
+            --text-muted: #b0b0b0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--black-deep);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8);
+            border: 1px solid rgba(245, 183, 0, 0.2);
+        }
+
+        /* Header area */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--yellow-bright);
+            padding-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 30%, var(--yellow-bright) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* toolbar / buttons row */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tool-btn {
+            background: var(--black-soft);
+            border: 1px solid var(--gray-mid);
+            padding: 0.75rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(2px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-btn i {
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--yellow-bright);
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(245,183,0,0.15);
+            color: var(--yellow-bright);
+        }
+
+        .tool-btn.active {
+            background: var(--yellow-bright);
+            color: #000000;
+            border-color: var(--yellow-bright);
+            font-weight: 700;
+            box-shadow: 0 0 12px var(--yellow-glow);
+        }
+
+        /* Main panel: two column layout for customization */
+        .prompt-studio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .customization-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: #0c0c0c;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #2a2a2a;
+            transition: all 0.2s;
+        }
+
+        .output-panel {
+            flex: 1.8;
+            min-width: 320px;
+            background: #0c0c0c;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #2a2a2a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border-left: 4px solid var(--yellow-bright);
+            padding-left: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            color: var(--yellow-bright);
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--yellow-bright);
+            box-shadow: 0 0 0 2px rgba(245,183,0,0.2);
+        }
+
+        .input-group textarea {
+            min-height: 80px;
+        }
+
+        .live-prompt {
+            background: #030303;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px dashed #3a3a3a;
+            flex: 1;
+        }
+
+        .live-prompt h4 {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--yellow-bright);
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .prompt-text {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            background: #000000;
+            padding: 1rem;
+            border-radius: 1rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #e0e0e0;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #2c2c2c;
+        }
+
+        .copy-btn {
+            background: var(--yellow-bright);
+            border: none;
+            color: black;
+            font-weight: 700;
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            margin-top: 1rem;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn:hover {
+            background: #dcaa00;
+            transform: scale(0.98);
+        }
+
+        .badge-info {
+            font-size: 0.7rem;
+            color: #aaa;
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 0.2rem 0.7rem;
+            display: inline-block;
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 3rem;
+            border-top: 1px solid #222;
+            padding-top: 2rem;
+            text-align: center;
+            background: #020202;
+            border-radius: 1rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-links a:hover {
+            color: var(--yellow-bright);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: #6b6b6b;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .tool-btn {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- SaifTools Title + personal info -->
+    <div class="header">
+        <h1>⚡ SaifTools</h1>
+        <div class="sub">professional prompt studio | AI image generation ready</div>
+        <div style="margin-top: 10px; font-size: 0.8rem; background: #111; padding: 6px 14px; border-radius: 40px;">
+            🚀 curated by Saif — Real Estate | Training | General | Custom prompts
+        </div>
+    </div>
+
+    <!-- Dynamic Buttons: Real Estate / Training Institute / General / Other -->
+    <div class="toolbar">
+        <button class="tool-btn" data-prompt-type="realestate">🏢 Real Estate Prompt</button>
+        <button class="tool-btn" data-prompt-type="training">🎓 Training Institute</button>
+        <button class="tool-btn" data-prompt-type="general">✨ General Prompt</button>
+        <button class="tool-btn" data-prompt-type="other">🎨 Other / Custom</button>
+    </div>
+
+    <!-- Main area with two panels: inputs (customization) + live output -->
+    <div class="prompt-studio">
+        <!-- LEFT: customizable input fields depending on category -->
+        <div class="customization-panel" id="customizationPanel">
+            <div class="section-title">
+                <span>📝 Customize Your Prompt</span>
+                <span class="badge-info">fill & generate</span>
+            </div>
+            <div id="dynamicInputs">
+                <!-- JS injects inputs based on active category -->
+                <div style="color: #aaa; text-align: center; padding: 2rem;">Select a category above ⬆️</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: ready output prompt for image generating -->
+        <div class="output-panel">
+            <div class="section-title">
+                <span>🖼️ Ready-to-use Prompt (Image Gen)</span>
+                <span class="badge-info">copy & paste into Midjourney / DALL-E / Firefly</span>
+            </div>
+            <div class="live-prompt">
+                <h4>📋 generated prompt</h4>
+                <div class="prompt-text" id="generatedPromptText">
+                    Select a tool and fill fields to create your custom image prompt.
+                </div>
+                <button class="copy-btn" id="copyPromptBtn">
+                    📋 Copy Prompt — Ready for AI Image Generator
+                </button>
+            </div>
+            <div style="font-size: 0.7rem; text-align: center; margin-top: 0.5rem; color: #6a6a6a;">
+                ⚡ WhatsApp Story size: 1080x1920 px | 9:16 ratio
+            </div>
+        </div>
+    </div>
+
+    <!-- Elegant Footer with contact information -->
+    <div class="footer">
+        <div class="footer-content">
+            <div style="font-weight: 600;">✨ To Order website creating and professional Posts contact Saif! ✨</div>
+            <div class="contact-links">
+                <a href="tel:+971508800104">📞 Call: +971508800104</a>
+                <a href="https://wa.me/971508800104" target="_blank">💬 WhatsApp: +971508800104</a>
+                <a href="https://instagram.com/Thesai.f" target="_blank">📷 Instagram: Thesai.f</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 SaifTools — minimal black & yellow · creative prompt engine for real estate & beyond
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- Core prompt templates (black & yellow theme inside prompts) ----------
+    // Base structure for different categories
+    const promptTemplates = {
+        realestate: {
+            title: "Real Estate | WhatsApp Story prompt",
+            defaultFields: {
+                propertyName: "Al Qadisiya Villa",
+                propertyType: "Residential Villa | Ground + First + Roof",
+                landArea: "321 sqm",
+                builtArea: "422 sqm",
+                bedrooms: "4 Bedrooms + Maid's room",
+                price: "2,000,000 AED",
+                delivery: "Under construction | Delivery in 6 months",
+                agentName: "Abdullah Al Shehi",
+                contact: "www.amakeys.com | 0504455343",
+                extraFeature: "Flexible payment plan, RERA certified"
+            },
+            // dynamic prompt builder
+            buildPrompt: (fields) => {
+                return `Create a real estate property image for WhatsApp story. Size: 1080 x 1920 pixels (portrait, 9:16 ratio).
+
+Design style:
+- White or light gray background (#FFFFFF or #F5F5F5)
+- Deep black text for main titles (#000000)
+- Dark gray or beige text for secondary details (#4A4A4A)
+- Clean, bold fonts, minimal elegance
+
+Layout:
+- Property image centered in the middle or top-middle
+- Property title at the top: '${fields.propertyName} | ${fields.propertyType}'
+- Key details: Land area: ${fields.landArea} | Built area: ${fields.builtArea} | Bedrooms: ${fields.bedrooms}
+- Icons: location pin, ruler, bed, bathroom, calendar
+- Prominent price badge: ${fields.price} (soft orange or green badge)
+- Status: ${fields.delivery}
+- Contact + agent: ${fields.agentName} | ${fields.contact}
+- Optional QR code space, website link
+
+Colors: background white, main text black, secondary gray, price badge #E67E22 or #2ECC71, icons neutral gray, divider lines #E0E0E0.
+
+Theme: Black & gold accents (agent luxury feel). Extra note: ${fields.extraFeature}`;
+            }
+        },
+        training: {
+            title: "Training Institute | Social Media Image",
+            defaultFields: {
+                instituteName: "Elite Training Hub",
+                tagline: "Empower Your Future",
+                courseName: "Digital Marketing & AI",
+                duration: "6 Weeks | Certified",
+                startDate: "Starts June 10th",
+                location: "Dubai Knowledge Park + Online",
+                price: "Only 2,999 AED",
+                instructor: "Industry Expert Trainers",
+                contactInfo: "Call/WhatsApp: +971508800104",
+                highlight: "Limited seats | KHDA approved"
+            },
+            buildPrompt: (fields) => {
+                return `Generate a professional Instagram/WhatsApp story image for a Training Institute. Size: 1080x1920px, 9:16.
+
+Background: Soft gradient from white to light beige OR minimal yellow-white. Main typography: bold black and must include mustard yellow (F5B700) as accent.
+
+Institute name: ${fields.instituteName} (prominent, black)
+Tagline: "${fields.tagline}" in yellow accent.
+
+Course spotlight: ${fields.courseName}
+Details: ${fields.duration} | ${fields.startDate}
+Format: ${fields.location}
+Price badge: ${fields.price} with yellow highlight.
+
+Instructor: ${fields.instructor}
+Highlight banner: ${fields.highlight}
+Footer contact: ${fields.contactInfo}
+
+Use simple icons: diploma, clock, location, calendar. Style: modern, motivating, clean, plenty of breathing space. Include subtle yellow border or underline. Make it look elegant for educational branding.`;
+            }
+        },
+        general: {
+            title: "General Purpose | Creative Prompt",
+            defaultFields: {
+                topic: "Luxury Lifestyle & Success",
+                vibe: "Minimalist, elegant, black & gold",
+            additionalDetails: "Sophisticated mood, copy space for text",
+            callToAction: "Contact Saif for custom designs",
+            sizeRatio: "9:16 story, 1080x1920"
+            },
+            buildPrompt: (fields) => {
+                return `Design an eye-catching WhatsApp story visual (9:16, 1080x1920px) with theme: "${fields.topic}".
+
+Overall mood: ${fields.vibe}. Use black (#000000), off-white background, and yellow accent (#F5B700) as primary brand colors.
+
+Elements: Abstract geometric shapes, clean composition, modern typography. Add subtle shadow details.
+
+Text content placeholder: large sophisticated title, ${fields.additionalDetails}. 
+Call to action: ${fields.callToAction}.
+
+Background: either soft cream or dark with yellow highlight lines. Maintain high contrast and readability. Output should be minimal & creative, suitable for social media promotion. Size: ${fields.sizeRatio}. No clutter, generous spacing.`;
+            }
+        },
+        other: {
+            title: "Other / Custom Prompt Builder",
+            defaultFields: {
+                mainTopic: "Personal Branding / Real Estate Agent",
+                primaryMessage: "Your Trusted Advisor in UAE Properties",
+                colorAccent: "Yellow & Black (F5B700 / #000000)",
+                additionalContext: "Add client testimonials, elegant frame, photo placeholder",
+                extraInstructions: "Include contact info: +971508800104, insta: Thesai.f",
+                imageSize: "1080x1920 px 9:16"
+            },
+            buildPrompt: (fields) => {
+                return `Custom image generation prompt for WhatsApp story. Size: ${fields.imageSize}.
+
+Theme / Industry: ${fields.mainTopic}.
+Core message: "${fields.primaryMessage}".
+Color palette: ${fields.colorAccent} + white/gray accents. 
+
+Style: elegant, creative, modern minimal.
+
+Context: ${fields.additionalContext}
+Special instructions: ${fields.extraInstructions}
+
+Use black background with yellow glowing elements or vice versa — but ensure text readability. Use high-quality graphics, sans-serif fonts. Output prompt ready for DALL-E, Midjourney or Firefly.`;
+            }
+        }
+    };
+
+    // current active category
+    let activeCategory = "realestate"; // default
+    let currentFieldValues = {};
+
+    // Helper: get DOM elements
+    const dynamicInputsDiv = document.getElementById("dynamicInputs");
+    const generatedPromptSpan = document.getElementById("generatedPromptText");
+
+    // Function to render input fields dynamically based on active category
+    function renderInputsForCategory(category) {
+        const template = promptTemplates[category];
+        if (!template) return;
+        const defaultFields = template.defaultFields;
+        // initialize current values if not set
+        if (!currentFieldValues[category]) {
+            currentFieldValues[category] = { ...defaultFields };
+        }
+        const fields = currentFieldValues[category];
+
+        let html = `<div style="margin-bottom: 0.5rem;"><span style="font-size:0.7rem; color: #F5B700;">⚡ ${template.title}</span></div>`;
+        for (const [fieldKey, fieldValue] of Object.entries(defaultFields)) {
+            // label beautify
+            let labelText = fieldKey.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+            html += `
+                <div class="input-group">
+                    <label>${labelText}</label>
+                    <input type="text" class="dynamic-field" data-field="${fieldKey}" value="${escapeHtml(fieldValue)}" placeholder="${labelText}">
+                </div>
+            `;
+        }
+        // add small note about image size hint
+        html += `<div style="font-size:0.7rem; margin-top:0.5rem; border-top:1px solid #222; padding-top:0.75rem; color:#aaa;">✨ Customize any detail — prompt updates instantly. Perfect for WhatsApp story size (1080x1920).</div>`;
+        dynamicInputsDiv.innerHTML = html;
+
+        // attach event listeners to all inputs
+        const inputs = document.querySelectorAll(".dynamic-field");
+        inputs.forEach(input => {
+            const fieldName = input.getAttribute("data-field");
+            input.addEventListener("input", (e) => {
+                if (currentFieldValues[category]) {
+                    currentFieldValues[category][fieldName] = e.target.value;
+                } else {
+                    currentFieldValues[category] = { [fieldName]: e.target.value };
+                }
+                updateGeneratedPrompt(category);
+            });
+        });
+        updateGeneratedPrompt(category);
+    }
+
+    // helper to escape html
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // update prompt based on current category & field values
+    function updateGeneratedPrompt(category) {
+        const template = promptTemplates[category];
+        if (!template) return;
+        let fields = currentFieldValues[category];
+        if (!fields) {
+            fields = { ...template.defaultFields };
+            currentFieldValues[category] = fields;
+        }
+        const finalPrompt = template.buildPrompt(fields);
+        generatedPromptSpan.innerText = finalPrompt;
+    }
+
+    // set active category, re-render inputs and prompt
+    function setActiveCategory(category) {
+        activeCategory = category;
+        // update active button styles
+        document.querySelectorAll(".tool-btn").forEach(btn => {
+            const btnType = btn.getAttribute("data-prompt-type");
+            if (btnType === category) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+        renderInputsForCategory(category);
+    }
+
+    // copy prompt to clipboard with feedback
+    function copyPromptToClipboard() {
+        const promptText = generatedPromptSpan.innerText;
+        if (!promptText || promptText === "Select a tool and fill fields to create your custom image prompt.") {
+            alert("⚠️ Please generate a prompt first by selecting a category and filling fields.");
+            return;
+        }
+        navigator.clipboard.writeText(promptText).then(() => {
+            const copyBtn = document.getElementById("copyPromptBtn");
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = "✅ Copied! Ready for Image AI";
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+            }, 2000);
+        }).catch(() => {
+            alert("Could not copy. Manually select text.");
+        });
+    }
+
+    // event delegation for buttons
+    function bindButtons() {
+        const btns = document.querySelectorAll(".tool-btn");
+        btns.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const type = btn.getAttribute("data-prompt-type");
+                if (type === "realestate") setActiveCategory("realestate");
+                else if (type === "training") setActiveCategory("training");
+                else if (type === "general") setActiveCategory("general");
+                else if (type === "other") setActiveCategory("other");
+            });
+        });
+
+        const copyBtn = document.getElementById("copyPromptBtn");
+        copyBtn.addEventListener("click", copyPromptToClipboard);
+    }
+
+    // initial load with real estate active
+    function init() {
+        bindButtons();
+        setActiveCategory("realestate");
+    }
+
+    init();
+</script>
+</body>
+</html>
